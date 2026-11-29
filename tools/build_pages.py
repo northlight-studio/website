@@ -160,29 +160,17 @@ PAGES = [
   <section class="wrap three" aria-label="Why Barricade">
     <div class="card" data-reveal><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="6" width="24" height="17" rx="3"/><path d="M3 11h24"/></svg><h2>Works everywhere</h2><p>Every browser, private windows included. There's no other door.</p></div>
     <div class="card" data-reveal><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="13" width="18" height="12" rx="3"/><path d="M10 13V9a5 5 0 0 1 10 0v4"/></svg><h2>Stays on</h2><p>You can't switch it off on a whim. Changing your mind takes seven days.</p></div>
-    <div class="card" data-reveal><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4 5 8v7c0 6 4.500 9.500 10 11 5.500-1.500 10-5 10-11V8z"/><path d="m11 15 3 3 5-6"/></svg><h2>Private</h2><p>No account, nothing sent anywhere. Everything stays on your Mac.</p></div>
+    <div class="card" data-reveal><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4 5 8v7c0 6 4.500 9.500 10 11 5.500-1.500 10-5 10-11V8z"/><path d="m11 15 3 3 5-6"/></svg><h2>Private</h2><p>No account. Blocking happens on your Mac, and the smart part keeps nothing it reads.</p></div>
   </section>
 
   <section class="wrap how" aria-labelledby="how">
     <h2 id="how" data-reveal>How it works</h2>
     <ol class="steps">
-      <li data-reveal><i>1</i><b>Add a site</b><span>Type it in from the menu bar. It takes a second.</span></li>
+      <li data-reveal><i>1</i><b>Say what to block</b><span>“Chess sites”, or “YouTube, but only guitar lessons”. You check the list first.</span></li>
       <li data-reveal><i>2</i><b>It's blocked</b><span>Right away, everywhere on your Mac. Adult sites are blocked automatically.</span></li>
       <li data-reveal><i>3</i><b>Watch the days add up</b><span>Every protected day fills a dot.</span></li>
     </ol>
   </section>""", download=True),
-
-    page("barricade/download/index.html", "Download Barricade", "Barricade's download for Mac is coming soon.", "Barricade",
-         """  <!-- Holding page until a release carries the signed, notarized Barricade.dmg. Then vercel.json
-       redirects /barricade/download to
-       https://github.com/northlight-studio/barricade-releases/releases/latest/download/Barricade.dmg
-       and this page goes. -->
-  <section class="wrap hero alone">
-    <span class="icon barricade"><svg width="38" height="30" aria-hidden="true"><use href="#barricade"/></svg></span>
-    <h1>The Mac download is coming soon.</h1>
-    <p class="lede">Barricade can't be downloaded yet. Before a Mac will open it, it has to be signed and checked by Apple, and that's the step still to do. This page becomes the download as soon as it's done.</p>
-    <a class="button quiet" href="/barricade">Back to Barricade</a>
-  </section>""", index=False),
 
     project("mochi", "Mochi", "Mochi: Health Coach · an AI coach that knows you",
             "Mochi is an AI health coach that knows your sleep, workouts, meals and habits, and helps you get where you're going. On the App Store for iPhone.",

@@ -74,11 +74,17 @@ class Page(HTMLParser):
             self.title = True
 
 
+# Paths vercel.json redirects somewhere else (the Barricade download goes to the newest release's file).
+REDIRECTS = {r.get("source") for r in json.loads((ROOT / "vercel.json").read_text()).get("redirects", [])}
+
+
 def served(path):
-    """The file Vercel serves for an internal URL path, or None."""
+    """The file Vercel serves for an internal URL path (or the redirect it answers with), or None."""
     path = path.split("#", 1)[0].split("?", 1)[0]
     if not path.startswith("/"):
         return None
+    if path.rstrip("/") in REDIRECTS:
+        return path
     rel = path.strip("/")
     candidates = [SITE / rel] if rel else []
     candidates += [SITE / rel / "index.html", SITE / f"{rel}.html"] if rel else [SITE / "index.html"]
