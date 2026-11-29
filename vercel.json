@@ -32,6 +32,11 @@
       "source": "/pulse",
       "destination": "/mochi",
       "permanent": true
+    },
+    {
+      "source": "/barricade/download",
+      "destination": "https://github.com/northlight-studio/barricade-releases/releases/latest/download/Barricade.dmg",
+      "permanent": false
     }
   ]
 }
