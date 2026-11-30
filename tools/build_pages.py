@@ -22,16 +22,25 @@ DOWNLOAD = '<a class="button" href="/barricade/download"><svg width="14" height=
 
 def project(slug, name, title, description, headline, lede, status, picture, cards, fine="", get="", tab=None, cta=None):
     """A project's page: its band (icon, what it does, how to get it, a picture of it), three things it
-    does for you, and the other apps. `get` replaces the status pill once the app is out: how to get it."""
-    three = "".join(f'<div class="card" data-reveal><h2>{head}</h2><p>{text}</p></div>' for head, text in cards)
+    does for you, and the other apps. `get` replaces the status pill once the app is out: how to get it.
+    Each of the three is (heading, text), or (heading, text, picture) to show the screen it's about."""
+    three = "".join(feature(*card) for card in cards)
+    shots = " shots" if any(len(card) == 3 for card in cards) else ""
     get = get or f'<span class="soon">{status}</span>'
     return page(f"{slug}/index.html", title, description, tab or name, f"""{band_hero(slug, headline, lede, get, picture, fine)}
 
-  <section class="wrap three" aria-label="What {name} does">
+  <section class="wrap three{shots}" aria-label="What {name} does">
     {three}
   </section>
 
 {more_from(slug)}""", cta=cta)
+
+
+def feature(head, text, picture=""):
+    """One of the three things an app does for you: a card, or with a picture, the screen and its words."""
+    if picture:
+        return f'<div class="feature" data-reveal>{picture}<h2>{head}</h2><p>{text}</p></div>'
+    return f'<div class="card" data-reveal><h2>{head}</h2><p>{text}</p></div>'
 
 
 def card(slug, name, status, text, background, small=False):
@@ -71,7 +80,7 @@ PAGES = [
       "What you earn, spend and invest in one place, and your next good move with money. For iPhone.",
       "", pictures.RUNWAY)}
 
-  <p class="wrap caption">Pictures show sample data</p>
+  <p class="wrap caption">Pictures of Barricade and Runway show sample data</p>
 
   <section class="wrap also" aria-labelledby="also" data-reveal>
     <h2 id="also">Also in the works</h2>
@@ -106,9 +115,9 @@ PAGES = [
             "A health coach that knows you.",
             "Mochi keeps your sleep, workouts, meals and habits in one place, and coaches you from all of it, one day at a time.",
             "", pictures.MOCHI, [
-                ("Ask anything", "Why you're tired, whether your training is paying off, what to eat after a long run. Mochi answers from your own numbers, with a chart and a clear next step."),
-                ("Less bookkeeping", "Snap a photo of a meal and Mochi works out what's in it. Sleep, steps and heart rate come in from Apple Health, so nothing is typed twice."),
-                ("On your wrist", "On Apple Watch, Mochi counts your reps and times your rest, so the phone can stay in your bag."),
+                ("Ask anything", "Why you're tired, whether your training is paying off, what to eat after a long run. Mochi answers from your own numbers, with a chart and a clear next step.", pictures.MOCHI_ASK),
+                ("Less bookkeeping", "Snap a photo of a meal and Mochi works out what's in it. Sleep, steps and heart rate come in from Apple Health, so nothing is typed twice.", pictures.MOCHI_FOOD),
+                ("Every set counted", "Each session, and where you beat last time. On Apple Watch, Mochi counts your reps and times your rest, so the phone can stay in your bag.", pictures.MOCHI_WORKOUTS),
             ], get=GET_MOCHI, cta=("Get Mochi", APP_STORE)),
 
     project("runway", "Runway", "Runway · grow what you're worth",

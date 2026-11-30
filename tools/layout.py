@@ -28,7 +28,10 @@ APP_STORE = "https://apps.apple.com/app/id6827337496"
 
 
 def caption(slug):
-    """What a picture of an app says under it: it's always sample data."""
+    """What a picture of an app says under it: drawn pictures are sample data, and say so. Mochi's are
+    real screenshots."""
+    if slug == "mochi":
+        return "Mochi on iPhone"
     return f'{"The Barricade app" if slug == "barricade" else NAMES[slug]}, with sample data'
 
 
