@@ -8,7 +8,8 @@ date. Edit the pages here, then run:  python3 tools/build_pages.py
 import sys
 
 import pictures
-from layout import APP_STORE, SITE, app_icon, band, band_hero, closeups, end_band, more_from, page, split_hero
+from barricade_docs import BARRICADE_PRIVACY, BARRICADE_SUPPORT
+from layout import APP_STORE, SITE, app_icon, band, band_hero, closeups, end_band, help_links, more_from, page, split_hero
 
 # Mochi is on the App Store: a button to it, and on a bigger screen a code to scan with an iPhone.
 GET_MOCHI = f"""<div class="get-app">
@@ -99,7 +100,12 @@ PAGES = [
     </ol>
   </section>
 
+{help_links("barricade")}
+
 {more_from("barricade")}""", cta=("Download", "/barricade/download")),
+
+    BARRICADE_PRIVACY,
+    BARRICADE_SUPPORT,
 
     page("mochi/index.html", "Mochi: Health Coach · an AI coach that knows you",
          "Mochi is an AI health coach that knows your sleep, workouts, meals and habits, and helps you get where you're going. On the App Store for iPhone.",
