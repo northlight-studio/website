@@ -1,8 +1,9 @@
-/* Northlight: the Calm look. Centered, lots of white, pill tabs, one orange button, and a
-   picture of the app. Light and dark follow the system. */
+/* Northlight: the Calm look, with each app in its own light. The site is centered and white, with pill
+   tabs; each app gets a band in its own colours, with a picture of it. Light and dark follow the
+   system; the bands are the apps' colours in both. */
 :root {
   --bg: #FFFFFF; --fg: #1D1D1F; --fg-2: #6E6E73; --fg-3: #A1A1A6; --line: #F0F0F3; --soft: #F7F7F9;
-  --tabs: #F3F3F6; --tab-on: #FFFFFF; --stage: #F4F4F7;
+  --tabs: #F3F3F6; --tab-on: #FFFFFF;
   --orange: #D9530B; --on-orange: #FFFFFF; --orange-ink: #D9530B; --tint: #FFF0E6;
   --button: #1D1D1F; --on-button: #FFFFFF;
   --dot-off: #E6E6EB; --held: #F0912B; --stripe: #FF6A13; --lamp: #FF8A3D;
@@ -18,14 +19,14 @@
    the switch (theme.js sets data-theme on <html>). */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) { --bg: #161618; --fg: #F2F2F4; --fg-2: #A3A3AC; --fg-3: #74747C; --line: #2B2B2F; --soft: #1F1F22;
-  --tabs: #232327; --tab-on: #3A3A40; --stage: #1F1F22;
+  --tabs: #232327; --tab-on: #3A3A40;
   --orange: #E4600F; --orange-ink: #FF8A3D; --tint: #3A2414;
   --button: #F2F2F4; --on-button: #161618;
   --dot-off: #3A3A40; --app: #1C1C1E; --app-side: #222225; --app-line: #303034;
   --sun: block; --moon: none; color-scheme: dark; }
 }
 :root[data-theme="dark"] { --bg: #161618; --fg: #F2F2F4; --fg-2: #A3A3AC; --fg-3: #74747C; --line: #2B2B2F; --soft: #1F1F22;
-  --tabs: #232327; --tab-on: #3A3A40; --stage: #1F1F22;
+  --tabs: #232327; --tab-on: #3A3A40;
   --orange: #E4600F; --orange-ink: #FF8A3D; --tint: #3A2414;
   --button: #F2F2F4; --on-button: #161618;
   --dot-off: #3A3A40; --app: #1C1C1E; --app-side: #222225; --app-line: #303034;
@@ -93,9 +94,8 @@ h1 { margin: 0; font: 700 clamp(36px, 6.4vw, 62px)/1.05 var(--display); letter-s
 .qr span { font: 600 10px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: #1D1D1F; }
 @media (max-width: 720px) { .qr { display: none; } }
 
-/* The picture of the app */
-.stage { margin-top: 44px; padding: 44px 24px 0; border-radius: 28px 28px 0 0; background: linear-gradient(var(--stage), var(--bg)); display: grid; justify-items: center; gap: 12px; }
-.app { width: min(100%, 640px); background: var(--app); border-radius: 12px; overflow: hidden; border: 1px solid var(--app-line); box-shadow: 0 24px 50px -24px rgba(20, 22, 30, .45); text-align: left; }
+/* The picture of the app: Barricade's window, or a phone */
+.app { width: min(100%, 640px); background: var(--app); color: var(--fg); border-radius: 12px; overflow: hidden; border: 1px solid var(--app-line); box-shadow: 0 24px 50px -24px rgba(20, 22, 30, .45); text-align: left; }
 .app-stripe { height: 5px; background: repeating-linear-gradient(-45deg, var(--stripe) 0 8px, var(--app) 8px 16px); }
 .app-bar { height: 34px; display: flex; align-items: center; padding: 0 12px; border-bottom: 1px solid var(--app-line); position: relative; }
 .lights { display: flex; gap: 6px; }
@@ -119,11 +119,11 @@ h1 { margin: 0; font: 700 clamp(36px, 6.4vw, 62px)/1.05 var(--display); letter-s
 .app-row:last-child { border-bottom: 0; }
 .app-row span { color: var(--fg-3); font-size: 11px; }
 .app-row b { font-weight: 600; }
-.stage figcaption, .caption { font-size: 12px; color: var(--fg-3); }
+.caption { margin-block: 0; font-size: 12px; color: var(--fg-3); text-align: center; }
 figure { margin: 0; }
 /* A phone app, in the app's own colours: tools/pictures.py sets --scr (the screen), --ink, --dim,
    --card and --hue on each .phone. The screens are the apps' dark looks in both themes. */
-.phone { width: min(100%, 300px); padding: 9px; border-radius: 46px; background: #0B0B0D; box-shadow: 0 30px 60px -28px rgba(20, 22, 30, .6), inset 0 0 0 1px #2C2C30; text-align: left; margin-bottom: 44px; }
+.phone { width: min(100%, 300px); padding: 9px; border-radius: 46px; background: #0B0B0D; box-shadow: 0 30px 60px -28px rgba(20, 22, 30, .6), inset 0 0 0 1px #2C2C30; text-align: left; }
 .scr { position: relative; min-height: 500px; padding: 52px 18px 22px; border-radius: 37px; overflow: hidden; background: var(--scr); color: var(--ink); display: grid; gap: 11px; align-content: start; font-size: 12.5px; line-height: 1.4; }
 .scr::before { content: ""; position: absolute; top: 12px; left: 50%; width: 84px; height: 24px; margin-left: -42px; border-radius: 14px; background: #000; }
 .p-eye { font-size: 11px; color: var(--dim); }
@@ -142,7 +142,6 @@ figure { margin: 0; }
 .doors { text-align: center; font-size: 10.5px; color: var(--dim); padding-block: 4px; }
 .doors svg { display: block; width: 100%; height: auto; margin-bottom: 5px; }
 @media (max-width: 560px) {
-  .stage { padding: 28px 12px 0; margin-inline: -8px; }
   .app-body { grid-template-columns: minmax(0, 1fr); }
   .app-right { display: none; }
 }
@@ -171,39 +170,26 @@ figure { margin: 0; }
    and removes .below). Siblings follow one another by a beat. */
 [data-reveal] { transition: opacity .7s ease, transform .8s cubic-bezier(.2, .7, .2, 1); }
 [data-reveal].below { opacity: 0; transform: translateY(28px); }
-.stage[data-reveal].below { transform: translateY(28px) scale(.97); }
 [data-reveal]:nth-child(2) { transition-delay: .09s; }
 [data-reveal]:nth-child(3) { transition-delay: .18s; }
 @media (prefers-reduced-motion: reduce) { [data-reveal] { transition: none; } }
 
-.hero.home { padding-top: 84px; }
+.hero.home { padding-block: 84px 44px; }
 
-/* Home: the apps */
+/* About: the apps' cards */
 .apps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding-block: 56px 28px; }
 .product { border-radius: 28px; overflow: hidden; background: var(--soft); display: grid; grid-template-rows: auto 1fr; }
 .product .pic { height: 270px; display: grid; place-items: center; overflow: hidden; position: relative; }
-.product .pic.barricade { background: #1D1D1F; }
-.product .pic.barricade::after { content: ""; position: absolute; inset: auto 0 0; height: 10px; background: repeating-linear-gradient(-45deg, var(--stripe) 0 14px, #1D1D1F 14px 28px); }
-/* A picture (Pulse's app icon) fades into the card's own background at its edges. */
+/* A picture (the app's icon) fades into the card's own background at its edges. */
 .product .pic img { -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent); mask-image: radial-gradient(closest-side, #000 72%, transparent); }
 .product .text { padding: 26px 28px 30px; display: grid; gap: 6px; align-content: start; }
 .product .for { font-size: 13px; font-weight: 600; color: var(--fg-3); }
 .product h2 { margin: 0; font: 700 28px/1.15 var(--display); letter-spacing: -.02em; }
 .product p { margin: 0; color: var(--fg-2); max-width: 40ch; }
 .product .more { font-weight: 600; font-size: 15px; color: var(--orange-ink); margin-top: 10px; }
-/* What's in the works */
-.works { padding-block: 36px 0; }
 .works h2 { margin: 0; font: 700 28px/1.15 var(--display); letter-spacing: -.02em; }
-.closing { display: grid; justify-items: center; gap: 10px; text-align: center; padding-block: 56px 88px; }
-.closing p { margin: 0; max-width: 34ch; font: 600 clamp(20px, 3vw, 26px)/1.3 var(--display); letter-spacing: -.01em; text-wrap: balance; }
-/* Home: Runway, one wide card with its picture beside the words */
-.apps.one { grid-template-columns: minmax(0, 1fr); padding-block: 20px 28px; }
-.product.wide { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: none; }
-.product.wide .pic { height: auto; min-height: 270px; }
-.product.wide .text { align-content: center; padding: 36px 40px; }
-/* About: what else is in the works, as three smaller cards */
 .works .sub { margin: 4px 0 0; color: var(--fg-2); }
-.also { padding-block: 0 88px; }
+.later { padding-block: 0 88px; }
 .apps.three-up { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding-block: 20px 0; }
 .apps.three-up .product { border-radius: 22px; }
 .apps.three-up .pic { height: 150px; }
@@ -211,13 +197,72 @@ figure { margin: 0; }
 .apps.three-up h2 { font-size: 21px; }
 .apps.three-up p { font-size: 15px; }
 .apps.three-up .more { font-size: 14px; }
-.closing a { font-weight: 600; font-size: 15px; color: var(--orange-ink); }
 @media (max-width: 720px) {
   .apps, .apps.three-up { grid-template-columns: minmax(0, 1fr); }
   .product .pic { height: 220px; }
-  .product.wide { grid-template-columns: minmax(0, 1fr); }
-  .product.wide .pic { min-height: 0; }
-  .product.wide .text { padding: 26px 28px 30px; }
+}
+
+/* An app's band, in the app's own colours: pictures.py (BANDS) sets --band, --band-ink, --band-dim and
+   --band-hue on it. They're the app's, so they stay the same in light and dark. */
+.band { position: relative; background: var(--band); color: var(--band-ink); }
+.band .button { background: var(--band-hue); color: var(--band); }
+.band .fine { color: var(--band-dim); }
+.band .soon, .chip { background: rgba(255, 255, 255, .1); color: var(--band-ink); }
+.band .icon.barricade { background: #2C2C30; }
+/* Barricade's band wears its hazard stripe along the top. */
+.striped::before { content: ""; position: absolute; inset: 0 0 auto; height: 8px; z-index: 1; background: repeating-linear-gradient(-45deg, var(--stripe) 0 12px, transparent 12px 24px); }
+
+/* Home: one band per app, its words on one side and the app on the other */
+.app-band { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-radius: 28px; overflow: hidden; margin-bottom: 20px; }
+.app-band.flip .band-text { order: 2; }
+.band-text { display: grid; gap: 12px; align-content: center; justify-items: start; padding: 48px 52px; }
+.band-name { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.band-name b { font: 600 17px/1 var(--display); }
+.band-name .icon.small { width: 36px; height: 36px; border-radius: 9px; }
+.band-name .icon.barricade.small svg { width: 20px; }
+.chip { font: 600 12.5px/1 var(--sans); padding: 7px 10px; border-radius: 999px; }
+.app-band h2 { margin: 6px 0 0; font: 700 clamp(28px, 3.4vw, 38px)/1.08 var(--display); letter-spacing: -.025em; max-width: 14ch; text-wrap: balance; }
+.app-band p { margin: 0; color: var(--band-dim); max-width: 38ch; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 8px; }
+.actions .button { margin-top: 0; font-size: 16px; padding: 14px 22px; }
+.see { font-weight: 600; font-size: 15px; color: var(--band-hue); }
+.see:hover { text-decoration: underline; }
+/* The phone rises from the band's bottom edge; Barricade's window sits in the middle. A soft glow of
+   the app's accent sits behind either. */
+.band-pic { height: 420px; overflow: hidden; display: flex; justify-content: center; align-items: flex-start; padding: 56px 24px 0;
+  background: radial-gradient(50% 55% at 50% 45%, color-mix(in srgb, var(--band-hue) 16%, transparent), transparent 70%); }
+.band-pic .phone { flex: none; width: 300px; }
+.app-band.shows-mac .band-pic { align-items: center; padding: 40px 36px; }
+.app-band.shows-mac .band-pic .app { width: 100%; }
+/* Home: the apps that are earlier on, as one quiet row */
+.also { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px 28px; padding-block: 40px 88px; }
+.also h2 { margin: 0; font: 600 15px/1 var(--sans); color: var(--fg-3); }
+.also-apps, .more-from { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 26px; }
+.also a, .more-from a { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; }
+.also .icon.small, .more-from .icon.small { width: 32px; height: 32px; border-radius: 8px; }
+.also .icon.barricade.small svg, .more-from .icon.barricade.small svg { width: 18px; }
+.also a:hover span, .more-from a:hover span { color: var(--orange-ink); }
+
+/* An app's own page: its band at the top, and its picture crossing the band's bottom edge into the
+   page (the band gives up --overlap of its height, and the page below makes room for it). */
+/* flow-root keeps the picture's negative margin from collapsing into the band's own. */
+.band-hero { --overlap: 230px; display: flow-root; margin-bottom: calc(var(--overlap) + 14px); }
+.band-hero.shows-mac { --overlap: 150px; }
+.band-hero .lede { color: var(--band-dim); }
+.band-hero .pic { position: relative; z-index: 1; display: grid; justify-items: center; margin-top: 48px; margin-bottom: calc(-1 * var(--overlap)); }
+.band-hero .app { width: min(100%, 680px); }
+/* The end of an app's page: the other apps */
+.more-from { padding-block: 0 80px; font-size: 15px; }
+.more-from > span { color: var(--fg-3); font-weight: 600; }
+
+@media (max-width: 720px) {
+  .app-band { grid-template-columns: minmax(0, 1fr); border-radius: 22px; }
+  .app-band.flip .band-text { order: 0; }
+  .band-text { padding: 34px 26px 6px; }
+  .band-pic { height: 330px; padding-top: 34px; }
+  .app-band.shows-mac .band-pic { height: auto; padding: 30px 16px 34px; }
+  .band-hero { --overlap: 200px; }
+  .band-hero.shows-mac { --overlap: 110px; }
 }
 
 /* About */
@@ -243,3 +288,4 @@ figure { margin: 0; }
 .foot { border-top: 1px solid var(--line); }
 .foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; padding-block: 26px 38px; font-size: 13px; color: var(--fg-3); }
 .foot a:hover { color: var(--fg); }
+.every { display: flex; flex-wrap: wrap; gap: 8px 18px; }
