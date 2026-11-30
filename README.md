@@ -9,9 +9,9 @@ The Northlight Studio website: the studio home page and a page for each project.
 | Barricade download, `/barricade/download` | a redirect in `vercel.json` to the newest release's `Barricade.dmg` |
 | Mochi, `/mochi` | `site/mochi/index.html` (on the App Store as Mochi: Health Coach; `/pulse` redirects here) |
 | Runway, `/runway` | `site/runway/index.html` (in the works) |
-| Cosmopolis, `/cosmopolis` | `site/cosmopolis/index.html` (in the works; `/lyceum` redirects here) |
-| Let's Go, `/lets-go` | `site/lets-go/index.html` (in the works) |
-| Parcel, `/parcel` | `site/parcel/index.html` (in the works) |
+| Cosmopolis, `/cosmopolis` | `site/cosmopolis/index.html` (in the works; `/lyceum` redirects here, no tab: linked from About) |
+| Let's Go, `/lets-go` | `site/lets-go/index.html` (in the works, no tab: linked from About) |
+| Parcel, `/parcel` | `site/parcel/index.html` (in the works, no tab: linked from About) |
 | About, `/about` | `site/about/index.html` |
 
 The look is direction A, Calm, from round 2 of the website mocks. The pages share a header with
