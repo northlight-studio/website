@@ -125,6 +125,33 @@ def end_band(slug, headline, get):
   </section>"""
 
 
+def doc(slug, title, lede, body, updated=None):
+    """A page of plain words for an app, like its privacy policy or its support page: the app's name,
+    which goes back to its page, a heading, and one column of text that's easy to read. `updated` is
+    (ISO date, the date as written) for a page that says when it last changed."""
+    when = (f'\n      <p class="updated">Last updated <time datetime="{updated[0]}">{updated[1]}</time></p>'
+            if updated else "")
+    return f"""  <article class="wrap doc">
+    <header class="doc-head">
+      <a class="band-name doc-app" href="/{slug}">{app_icon(slug, small=True)}<b>{NAMES[slug]}</b></a>
+      <h1>{title}</h1>
+      <p class="lede">{lede}</p>{when}
+    </header>
+{body}
+  </article>"""
+
+
+def help_links(slug, here=None):
+    """An app's support and privacy pages, as one quiet row: under its own page, and at the end of each
+    of the two (leaving out the one you're on)."""
+    links = [("support", "Support"), ("privacy", "Privacy policy")]
+    html = "".join(f'<a href="/{slug}/{path}">{name}</a>' for path, name in links if path != here)
+    back = f'<a href="/{slug}">See {NAMES[slug]} →</a>' if here else ""
+    return f"""  <nav class="wrap help" aria-label="Help with {NAMES[slug]}">
+    <span>Help with {NAMES[slug]}</span>{html}{back}
+  </nav>"""
+
+
 def more_from(slug):
     """The end of an app's page: the main apps it isn't, so a visitor who came for one finds the rest."""
     others = "".join(f'<a href="/{s}">{app_icon(s, small=True)}<span>{NAMES[s]}</span></a>' for s in MAIN if s != slug)
