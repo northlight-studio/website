@@ -12,8 +12,8 @@ import pictures
 
 SITE = Path(__file__).resolve().parent.parent / "site"
 
-TABS = [("Home", "/"), ("Mochi", "/mochi"), ("Barricade", "/barricade"), ("Runway", "/runway"), ("Cosmopolis", "/cosmopolis"),
-        ("Let's Go", "/lets-go"), ("Parcel", "/parcel"), ("About", "/about")]
+# The tabs: the three projects furthest along, and About, which lists the rest. The name goes home.
+TABS = [("Mochi", "/mochi"), ("Barricade", "/barricade"), ("Runway", "/runway"), ("About", "/about")]
 
 ICONS = """<svg class="defs" aria-hidden="true"><defs>
 <symbol id="barricade" viewBox="0 0 20 16"><rect x="4" y="3" width="2" height="12" rx="1" fill="#fff"/><rect x="14" y="3" width="2" height="12" rx="1" fill="#fff"/><rect x=".5" y="5.5" width="19" height="5" rx="1.2" fill="#FF6A13"/><path d="M3.7 6.5 2 9.5h2.3L6 6.5zm5 0L7 9.5h2.3L11 6.5zm5 0L12 9.5h2.3L16 6.5z" fill="#1D1D1F"/></symbol>
@@ -35,13 +35,13 @@ GET_MOCHI = f"""<div class="get-app">
 DOWNLOAD = '<a class="button" href="/barricade/download"><svg width="14" height="16" aria-hidden="true"><use href="#down"/></svg>Download for Mac</a>'
 
 
-def project(slug, name, title, description, headline, lede, status, picture, cards, fine="", get=""):
+def project(slug, name, title, description, headline, lede, status, picture, cards, fine="", get="", tab=None):
     """A project's page: its icon, what it does, a picture of it, and three things it does for you.
     `get` replaces the status pill once the app is out: how to get it."""
     three = "".join(f'<div class="card" data-reveal><h2>{head}</h2><p>{text}</p></div>' for head, text in cards)
     note = f'\n    <span class="fine">{fine}</span>' if fine else ""
     status = get or f'<span class="soon">{status}</span>'
-    return page(f"{slug}/index.html", title, description, name, f"""  <section class="wrap hero">
+    return page(f"{slug}/index.html", title, description, tab or name, f"""  <section class="wrap hero">
     <img class="icon" src="/{slug}/icon.png" alt="{name} app icon" width="68" height="68">
     <h1>{headline}</h1>
     <p class="lede">{lede}</p>
@@ -57,10 +57,11 @@ def project(slug, name, title, description, headline, lede, status, picture, car
   </section>""")
 
 
-def card(slug, name, status, text, background, small=False):
-    """A project's card on the home page: its icon, fading into the card, and a line about it."""
+def card(slug, name, status, text, background, small=False, wide=False):
+    """A project's card: its icon, fading into the card, and a line about it. A wide card puts the
+    picture beside the words."""
     size = 150 if small else 230
-    return f"""<a class="product" href="/{slug}" data-reveal>
+    return f"""<a class="product{' wide' if wide else ''}" href="/{slug}" data-reveal>
       <div class="pic" style="background:{background}"><img src="/{slug}/icon.png" alt="" width="{size}" height="{size}"></div>
       <div class="text"><span class="for">{status}</span><h2>{name}</h2><p>{text}</p><span class="more">See {name} →</span></div>
     </a>"""
@@ -73,8 +74,14 @@ def line(slug, name, text):
 
 
 def page(path, title, description, tab, body, download=False, index=True):
-    current = ' aria-current="page"'
-    tabs = "".join(f'<a href="{href}"{current if name == tab else ""}>{name}</a>' for name, href in TABS)
+    """A page. `tab` is the tab it lives under: its own, or About for a project without a tab."""
+    here = "/" + path.removesuffix("index.html").rstrip("/")
+
+    def current(name, href):
+        # "page" on the tab's own page; "true" on a page that lives under the tab (Cosmopolis, under About).
+        return "" if name != tab else f' aria-current="{"page" if href == here else "true"}"'
+
+    tabs = "".join(f'<a href="{href}"{current(name, href)}>{name}</a>' for name, href in TABS)
     get = '<a class="get" href="/barricade/download">Download</a>' if download else ""
     robots = "" if index else '\n<meta name="robots" content="noindex">'
     html = f"""<!doctype html>
@@ -130,17 +137,14 @@ PAGES = [
 
   <section class="wrap works" aria-labelledby="works">
     <h2 id="works" data-reveal>In the works</h2>
-    <div class="apps four">
-    {card("runway", "Runway", "For iPhone", "What you earn, spend and invest in one place, and your next good move with money.", "#00152E", small=True)}
-    {card("cosmopolis", "Cosmopolis", "For iPhone", "A city of learning: the great books first, then math, physics and more.", "#12261B", small=True)}
-    {card("lets-go", "Let's Go", "For iPhone", "A live map of what's on tonight within a walk, and the one thing worth going to.", "#FFFFFF", small=True)}
-    {card("parcel", "Parcel", "For the web and iPhone", "Describe the home you want. See it designed, checked and priced.", "#17263A", small=True)}
+    <div class="apps one">
+    {card("runway", "Runway", "For iPhone", "What you earn, spend and invest in one place, and your next good move with money.", "#00152E", wide=True)}
     </div>
   </section>
 
   <section class="wrap closing" data-reveal>
     <p>A few apps, each made with care.</p>
-    <a href="/about">About Northlight →</a>
+    <a href="/about">About Northlight, and what else is coming →</a>
   </section>"""),
 
     page("barricade/index.html", "Barricade · block the sites that pull you back",
@@ -200,7 +204,7 @@ PAGES = [
                 ("Every subject, one city", "Literature has its halls already, and statistics its first lessons. Physics, chemistry and more are on the way."),
                 ("Short courses", "Lessons you can finish in one sitting, out loud on a walk if you like, with a guide to ask when something doesn't land."),
                 ("Learn with people", "Read alongside friends, or sit at a table with Nietzsche, Dostoevsky and Camus and argue it out."),
-            ]),
+            ], tab="About"),
 
     project("lets-go", "Let's Go", "Let's Go · what's on tonight, a walk away",
             "Let's Go is a live map of things to do within walking distance, and tells you the one worth leaving the house for. In the works for iPhone.",
@@ -210,7 +214,7 @@ PAGES = [
                 ("A map of tonight", "Everything on in the next few hours, close enough to walk to."),
                 ("One good suggestion", "Wren, the guide, learns what you actually show up for and picks the one thing worth going to."),
                 ("Phone away", "Once you're out, it gets out of the way: directions as a buzz in your pocket, and the night written up for you in the morning."),
-            ]),
+            ], tab="About"),
 
     project("parcel", "Parcel", "Parcel · from an idea to a house you can build",
             "Describe the home you want. Parcel designs it, checks that it can be built, prices it, and finds land it fits on. In the works.",
@@ -220,7 +224,7 @@ PAGES = [
                 ("Describe it", "Say what you want in your own words, or add a sketch. Parcel draws real floor plans and a picture of every room."),
                 ("Know what it costs", "A price for each part of the build, where you plan to build it, and the changes that would save the most."),
                 ("Know what it takes", "The permits, the people and the schedule, in a brief you can hand to an architect."),
-            ], fine="Early numbers, marked as early. They don't replace an architect or a builder's bid."),
+            ], fine="Early numbers, marked as early. They don't replace an architect or a builder's bid.", tab="About"),
 
     page("about/index.html", "About · Northlight", "Northlight makes calm apps for the things you keep meaning to do.",
          "About", f"""  <section class="wrap hero">
@@ -250,9 +254,16 @@ PAGES = [
     {line("mochi", "Mochi", "A health coach that knows you. For iPhone, on the App Store.")}
     <a class="line" href="/barricade" data-reveal><span class="icon barricade small"><svg width="26" height="21" aria-hidden="true"><use href="#barricade"/></svg></span><span><b>Barricade</b><span>Block the sites that pull you back. For Mac.</span></span><span class="go">→</span></a>
     {line("runway", "Runway", "Grow what you're worth. For iPhone, in the works.")}
-    {line("cosmopolis", "Cosmopolis", "A city of learning. For iPhone, in the works.")}
-    {line("lets-go", "Let's Go", "What's on tonight, a walk away. For iPhone, in the works.")}
-    {line("parcel", "Parcel", "From an idea to a house you can build. In the works.")}
+  </section>
+
+  <section class="wrap works also" aria-labelledby="more">
+    <h2 id="more" data-reveal>Also in the works</h2>
+    <p class="sub" data-reveal>Earlier on, and each with a page of its own.</p>
+    <div class="apps three-up">
+    {card("cosmopolis", "Cosmopolis", "For iPhone", "A city of learning: the great books first, then math, physics and more.", "#12261B", small=True)}
+    {card("lets-go", "Let's Go", "For iPhone", "A live map of what's on tonight within a walk, and the one thing worth going to.", "#FFFFFF", small=True)}
+    {card("parcel", "Parcel", "For the web and iPhone", "Describe the home you want. See it designed, checked and priced.", "#17263A", small=True)}
+    </div>
   </section>"""),
 ]
 
