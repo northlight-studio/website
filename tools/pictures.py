@@ -59,11 +59,18 @@ def screenshot(src, label):
       </div>"""
 
 
-# Mochi's pictures are real screenshots from the app, not sample data, so they're captioned as Mochi.
+def closeup(src, label, width, height):
+    """A close-up: the part of a real screenshot that makes a point, cut out at a size you can read."""
+    return f'<img class="closeup-img" src="{src}" alt="{label}" width="{width}" height="{height}">'
+
+
+# Mochi's pictures are real screenshots from the app, not sample data, so they're captioned as Mochi:
+# its Home screen in a phone, and close-ups cut from its screens (site/mochi/screens/*-closeup.webp).
 MOCHI = screenshot("/mochi/screens/home.webp", "Mochi's Home screen: today's sleep, recovery, activity and weight, and the calories and protein left for the day")
-MOCHI_ASK = screenshot("/mochi/screens/ask.webp", "Asking Mochi how the week's sleep has been: its answer, with a chart of each night")
-MOCHI_FOOD = screenshot("/mochi/screens/food.webp", "Mochi's Food screen: today's calories and protein, the meals logged so far, and dinner still to come")
-MOCHI_WORKOUTS = screenshot("/mochi/screens/workouts.webp", "Mochi's Workouts screen: today's active calories, each session, and the sets that beat last time")
+MOCHI_GLANCE = closeup("/mochi/screens/glance-closeup.webp", "Mochi's Home tiles: sleep 8 hours 50 minutes, recovery 68 milliseconds HRV, 1,070 active calories, weight 148.9 pounds, and 1,604 calories and 116 grams of protein left", 847, 820)
+MOCHI_ASK = closeup("/mochi/screens/ask-closeup.webp", "Asking Mochi how the week's sleep has been: it averaged 7 hours 38 minutes, with a chart of each night", 880, 963)
+MOCHI_FOOD = closeup("/mochi/screens/food-closeup.webp", "Mochi's Food screen: 542 of 2,145 calories and 29 of 145 grams of protein so far, with lunch logged", 880, 696)
+MOCHI_WORKOUTS = closeup("/mochi/screens/workouts-closeup.webp", "Mochi's Workouts screen: 1,071 of 1,200 active calories, cardio and legs, and the sets that beat last time", 847, 1285)
 
 # Runway shares Pulse's Midnight Bronze look: near-black, peach for what's yours, green for good news.
 RUNWAY = phone("Runway's Home screen: net worth and its line over the year, what moved it this month, and a suggested move",
