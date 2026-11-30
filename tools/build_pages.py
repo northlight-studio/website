@@ -8,7 +8,7 @@ date. Edit the pages here, then run:  python3 tools/build_pages.py
 import sys
 
 import pictures
-from layout import APP_STORE, SITE, app_icon, band, band_hero, more_from, page
+from layout import APP_STORE, SITE, app_icon, band, band_hero, closeups, end_band, more_from, page, split_hero
 
 # Mochi is on the App Store: a button to it, and on a bigger screen a code to scan with an iPhone.
 GET_MOCHI = f"""<div class="get-app">
@@ -22,25 +22,16 @@ DOWNLOAD = '<a class="button" href="/barricade/download"><svg width="14" height=
 
 def project(slug, name, title, description, headline, lede, status, picture, cards, fine="", get="", tab=None, cta=None):
     """A project's page: its band (icon, what it does, how to get it, a picture of it), three things it
-    does for you, and the other apps. `get` replaces the status pill once the app is out: how to get it.
-    Each of the three is (heading, text), or (heading, text, picture) to show the screen it's about."""
-    three = "".join(feature(*card) for card in cards)
-    shots = " shots" if any(len(card) == 3 for card in cards) else ""
+    does for you, and the other apps. `get` replaces the status pill once the app is out: how to get it."""
+    three = "".join(f'<div class="card" data-reveal><h2>{head}</h2><p>{text}</p></div>' for head, text in cards)
     get = get or f'<span class="soon">{status}</span>'
     return page(f"{slug}/index.html", title, description, tab or name, f"""{band_hero(slug, headline, lede, get, picture, fine)}
 
-  <section class="wrap three{shots}" aria-label="What {name} does">
+  <section class="wrap three" aria-label="What {name} does">
     {three}
   </section>
 
 {more_from(slug)}""", cta=cta)
-
-
-def feature(head, text, picture=""):
-    """One of the three things an app does for you: a card, or with a picture, the screen and its words."""
-    if picture:
-        return f'<div class="feature" data-reveal>{picture}<h2>{head}</h2><p>{text}</p></div>'
-    return f'<div class="card" data-reveal><h2>{head}</h2><p>{text}</p></div>'
 
 
 def card(slug, name, status, text, background, small=False):
@@ -110,15 +101,34 @@ PAGES = [
 
 {more_from("barricade")}""", cta=("Download", "/barricade/download")),
 
-    project("mochi", "Mochi", "Mochi: Health Coach · an AI coach that knows you",
-            "Mochi is an AI health coach that knows your sleep, workouts, meals and habits, and helps you get where you're going. On the App Store for iPhone.",
-            "A health coach that knows you.",
-            "Mochi keeps your sleep, workouts, meals and habits in one place, and coaches you from all of it, one day at a time.",
-            "", pictures.MOCHI, [
-                ("Ask anything", "Why you're tired, whether your training is paying off, what to eat after a long run. Mochi answers from your own numbers, with a chart and a clear next step.", pictures.MOCHI_ASK),
-                ("Less bookkeeping", "Snap a photo of a meal and Mochi works out what's in it. Sleep, steps and heart rate come in from Apple Health, so nothing is typed twice.", pictures.MOCHI_FOOD),
-                ("Every set counted", "Each session, and where you beat last time. On Apple Watch, Mochi counts your reps and times your rest, so the phone can stay in your bag.", pictures.MOCHI_WORKOUTS),
-            ], get=GET_MOCHI, cta=("Get Mochi", APP_STORE)),
+    page("mochi/index.html", "Mochi: Health Coach · an AI coach that knows you",
+         "Mochi is an AI health coach that knows your sleep, workouts, meals and habits, and helps you get where you're going. On the App Store for iPhone.",
+         "Mochi", f"""{split_hero("mochi", "On the App Store", "A health coach that knows you.",
+                     "Mochi keeps your sleep, workouts, meals and habits in one place, and coaches you from all of it, one day at a time.",
+                     GET_MOCHI, pictures.MOCHI)}
+
+  <section class="wrap glance" aria-labelledby="glance" data-reveal>
+    <span class="label">Your day at a glance</span>
+    <h2 id="glance">Your whole day on one screen.</h2>
+    <p>Sleep, recovery, activity and weight, and what's left to eat today.</p>
+    {pictures.MOCHI_GLANCE}
+  </section>
+
+{closeups("mochi", [
+    ("Ask anything", "Ask why you're tired.",
+     "Or whether your training is paying off, or what to eat after a long run. Mochi answers from your own numbers, with a chart and a clear next step.",
+     pictures.MOCHI_ASK),
+    ("Less bookkeeping", "Log a meal with a photo.",
+     "Snap it and Mochi works out what's in it. Sleep, steps and heart rate come in from Apple Health, so nothing is typed twice.",
+     pictures.MOCHI_FOOD),
+    ("Every set counted", "See where you beat last time.",
+     "Each session, set by set. On Apple Watch, Mochi counts your reps and times your rest, so the phone can stay in your bag.",
+     pictures.MOCHI_WORKOUTS),
+], "Close-ups from Mochi on iPhone")}
+
+{end_band("mochi", "Start with today.", GET_MOCHI)}
+
+{more_from("mochi")}""", cta=("Get Mochi", APP_STORE)),
 
     project("runway", "Runway", "Runway · grow what you're worth",
             "Runway shows what you earn, spend and invest in one place, and works out your next good move with you. In the works for iPhone.",

@@ -85,6 +85,46 @@ def band_hero(slug, headline, lede, get, picture, fine=""):
   <p class="wrap caption">{caption(slug)}</p>"""
 
 
+def split_hero(slug, status, headline, lede, get, picture):
+    """The top of the page of an app that's out: its words and how to get it on the left, and its screen
+    on the right, rising from the band's bottom edge, so the app and the button share the first screen."""
+    return f"""  <section class="band split-hero" style="{pictures.BANDS[slug]}">
+    <div class="wrap split">
+      <div class="split-text">
+        <div class="band-name">{app_icon(slug, small=True, alt=f"{NAMES[slug]} app icon")}<b>{NAMES[slug]}</b><span class="chip">{status}</span></div>
+        <h1>{headline}</h1>
+        <p class="lede">{lede}</p>
+        {get}
+      </div>
+      <div class="split-pic">{picture}</div>
+    </div>
+  </section>"""
+
+
+def closeups(slug, rows, caption_text):
+    """What an app does, each as a close-up of the screen that shows it beside a few words, alternating
+    sides. Each row is (label, heading, text, close-up)."""
+    html = "".join(f"""
+    <div class="closeup{" flip" if i % 2 else ""}" data-reveal>
+      <div class="closeup-pic">{picture}</div>
+      <div class="closeup-text"><span class="label">{label}</span><h2>{head}</h2><p>{text}</p></div>
+    </div>""" for i, (label, head, text, picture) in enumerate(rows))
+    return f"""  <section class="wrap closeups" style="{pictures.BANDS[slug]}" aria-label="What {NAMES[slug]} does">{html}
+    <p class="caption">{caption_text}</p>
+  </section>"""
+
+
+def end_band(slug, headline, get):
+    """The end of an app's page: the way to get it again, so nobody has to scroll back up."""
+    return f"""  <section class="wrap" aria-labelledby="{slug}-end">
+    <div class="band end-band" style="{pictures.BANDS[slug]}" data-reveal>
+      {app_icon(slug)}
+      <h2 id="{slug}-end">{headline}</h2>
+      {get}
+    </div>
+  </section>"""
+
+
 def more_from(slug):
     """The end of an app's page: the main apps it isn't, so a visitor who came for one finds the rest."""
     others = "".join(f'<a href="/{s}">{app_icon(s, small=True)}<span>{NAMES[s]}</span></a>' for s in MAIN if s != slug)

@@ -157,13 +157,6 @@ figure { margin: 0; }
 .card h2 { margin: 0; font: 600 18px/1.25 var(--display); }
 .card p { margin: 0; color: var(--fg-2); font-size: 15px; }
 
-/* The three, each with the screen it's about above its words */
-.three.shots { gap: 28px; }
-.feature { display: grid; gap: 8px; align-content: start; justify-items: center; text-align: center; }
-.feature .phone { width: min(100%, 260px); margin-bottom: 16px; }
-.feature h2 { margin: 0; font: 600 19px/1.25 var(--display); }
-.feature p { margin: 0; color: var(--fg-2); font-size: 15px; max-width: 32ch; }
-
 /* How it works */
 .how { display: grid; gap: 30px; text-align: center; padding-block: 12px 76px; }
 .how h2, .about h2 { margin: 0; font: 700 30px/1.1 var(--display); letter-spacing: -.02em; }
@@ -262,6 +255,49 @@ figure { margin: 0; }
 .band-hero .lede { color: var(--band-dim); }
 .band-hero .pic { position: relative; z-index: 1; display: grid; justify-items: center; margin-top: 48px; margin-bottom: calc(-1 * var(--overlap)); }
 .band-hero .app { width: min(100%, 680px); }
+/* The top of the page of an app that's out (Mochi): its words and button on the left, and its screen
+   on the right, rising from the band's bottom edge, so the app and the button share the first screen. */
+.split-hero { overflow: hidden; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 48px; align-items: end; }
+.split-text { display: grid; gap: 16px; justify-items: start; align-self: center; padding-block: 72px; }
+.split-text h1 { max-width: 11ch; }
+.split-text .lede { color: var(--band-dim); max-width: 40ch; }
+.split-text .band-name .icon.small { width: 36px; height: 36px; border-radius: 9px; }
+.split-pic { height: 560px; overflow: hidden; display: flex; justify-content: center; padding: 64px 28px 0;
+  background: radial-gradient(50% 50% at 50% 55%, color-mix(in srgb, var(--band-hue) 14%, transparent), transparent 70%); }
+.split-pic .phone { flex: none; width: 320px; }
+
+/* What the app does, as close-ups of its screens beside a few words */
+.label { font: 600 13px/1.2 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--fg-3); }
+.glance { display: grid; justify-items: center; gap: 10px; text-align: center; padding-block: 96px 16px; }
+.glance h2, .closeup-text h2, .end-band h2 { margin: 0; font: 700 clamp(28px, 3.6vw, 38px)/1.1 var(--display); letter-spacing: -.025em; text-wrap: balance; max-width: 18ch; }
+.glance p, .closeup-text p { margin: 0; color: var(--fg-2); font-size: 17px; max-width: 40ch; }
+.closeup-img { display: block; height: auto; }
+.glance .closeup-img { width: min(100%, 460px); margin-top: 28px; border-radius: 26px; box-shadow: 0 30px 60px -30px rgba(20, 22, 30, .6); }
+.closeups { display: grid; gap: 28px; padding-block: 72px 0; }
+.closeup { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 64px; align-items: center; }
+.closeup.flip .closeup-pic { order: 2; }
+.closeup-pic { display: grid; place-items: center; padding: 36px; border-radius: 28px; background: var(--band); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .05); }
+.closeup-pic .closeup-img { width: min(100%, 420px); border-radius: 18px; }
+.closeup-text { display: grid; gap: 10px; align-content: center; }
+.closeups .caption { margin-top: 4px; }
+/* The end of the page of an app that's out: the way to get it, again */
+.end-band { display: grid; justify-items: center; gap: 16px; text-align: center; padding: 56px 24px; margin-block: 72px 56px; border-radius: 28px; }
+.end-band .get-app { margin-top: 4px; }
+@media (max-width: 860px) {
+  .split { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .split-text { padding-block: 48px 8px; }
+  .split-pic { height: 400px; padding-top: 36px; }
+  .split-pic .phone { width: 300px; }
+  .closeup { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .closeup.flip .closeup-pic { order: 0; }
+  .closeups { gap: 48px; }
+}
+@media (max-width: 560px) {
+  .closeup-pic { padding: 20px; border-radius: 22px; }
+  .glance { padding-top: 64px; }
+}
+
 /* The end of an app's page: the other apps */
 .more-from { padding-block: 0 80px; font-size: 15px; }
 .more-from > span { color: var(--fg-3); font-weight: 600; }
