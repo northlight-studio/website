@@ -19,7 +19,7 @@ white pages, and a band in each app's own colours with a picture of it. The page
 so they're generated: `tools/build_pages.py` has each page's words, `tools/layout.py` the shared parts (header,
 footer, bands). Edit them there, run `python3 tools/build_pages.py`, and commit `site/`. The picture of each app
 (Barricade's window, a phone for each iPhone app) and its band colours are in `tools/pictures.py`, always with
-sample data.
+sample data, except Mochi's, which are real screenshots from the app (`site/mochi/screens/`).
 
 ## Develop
 

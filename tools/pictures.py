@@ -1,8 +1,8 @@
 """The pictures of each app that the pages show, and the colours each app's band is painted in.
 
 A picture is Barricade's window or a phone for each iPhone app, drawn in HTML and CSS
-(site/styles.css: .app for the Mac window, .phone for a phone), in the app's own colours. Every one is
-sample data, and the pages caption it so (layout.py, `caption`).
+(site/styles.css: .app for the Mac window, .phone for a phone), in the app's own colours, and always
+sample data, captioned so (layout.py, `caption`). Mochi, which is out, shows real screenshots instead.
 """
 
 
@@ -52,19 +52,20 @@ def phone(label, colours, screen):
       </div>"""
 
 
-# Pulse and Runway share the Midnight Bronze look: near-black, peach for what's yours, green for good news.
-MOCHI = phone("Mochi's Today screen: sleep, steps and protein, today's workout, and a note from the coach",
-              "--scr:#040405;--ink:#FFFFFF;--dim:#9A9AA0;--card:#17171A;--hue:#FAC79E", """          <span class="p-eye">Tuesday</span>
-          <div class="p-big">Today</div>
-          <div class="p-tiles">
-            <div class="p-card"><span class="p-eye">Sleep</span><b>7h 42m</b></div>
-            <div class="p-card"><span class="p-eye">Steps</span><b>8,214</b></div>
-            <div class="p-card"><span class="p-eye">Protein</span><b>96 g</b></div>
-          </div>
-          <div class="p-card"><span class="p-eye">Workout</span><b>Push day</b><span class="p-dim">Bench, incline press, dips and two more</span></div>
-          <div class="p-card"><span class="p-eye p-hue">Coach</span><span>You slept 40 minutes less than usual. Keep today's lifts and skip the extra set.</span></div>
-          <div class="p-card"><div class="p-row"><span>Dinner</span><span class="p-dim">Chicken, rice, greens</span></div></div>""")
+def screenshot(src, label):
+    """A phone showing a real screenshot of an app (600 by 1300, in the app's folder under screens/)."""
+    return f"""<div class="phone shot">
+        <img src="{src}" alt="{label}" width="600" height="1300">
+      </div>"""
 
+
+# Mochi's pictures are real screenshots from the app, not sample data, so they're captioned as Mochi.
+MOCHI = screenshot("/mochi/screens/home.webp", "Mochi's Home screen: today's sleep, recovery, activity and weight, and the calories and protein left for the day")
+MOCHI_ASK = screenshot("/mochi/screens/ask.webp", "Asking Mochi how the week's sleep has been: its answer, with a chart of each night")
+MOCHI_FOOD = screenshot("/mochi/screens/food.webp", "Mochi's Food screen: today's calories and protein, the meals logged so far, and dinner still to come")
+MOCHI_WORKOUTS = screenshot("/mochi/screens/workouts.webp", "Mochi's Workouts screen: today's active calories, each session, and the sets that beat last time")
+
+# Runway shares Pulse's Midnight Bronze look: near-black, peach for what's yours, green for good news.
 RUNWAY = phone("Runway's Home screen: net worth and its line over the year, what moved it this month, and a suggested move",
                "--scr:#040405;--ink:#FFFFFF;--dim:#9A9AA0;--card:#17171A;--hue:#B7C9E0", """          <span class="p-eye">Net worth</span>
           <div class="p-big">$48,210</div>
