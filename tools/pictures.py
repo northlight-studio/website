@@ -2,7 +2,7 @@
 
 A picture is Barricade's window or a phone for each iPhone app, drawn in HTML and CSS
 (site/styles.css: .app for the Mac window, .phone for a phone), in the app's own colours. Every one is
-sample data: the pages caption it so (build_pages.py, `SAMPLE`).
+sample data, and the pages caption it so (layout.py, `caption`).
 """
 
 
