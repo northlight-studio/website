@@ -1,7 +1,7 @@
 """The pictures of each app that the pages show, and the colours each app's band is painted in.
 
-A picture is Barricade's window or a phone for each iPhone app, drawn in HTML and CSS
-(site/styles.css: .app for the Mac window, .phone for a phone), in the app's own colours, and always
+A picture is a smart block in Barricade or a phone for each iPhone app, drawn in HTML and CSS
+(site/styles.css: .app and .smart for the smart block, .phone for a phone), in the app's own colours, and always
 sample data, captioned so (layout.py, `caption`). Mochi, which is out, shows real screenshots instead.
 """
 
@@ -23,23 +23,25 @@ BANDS = {
 }
 
 
-def dots():
-    held = {13, 22, 26, 28}
-    return "".join(f'<i class="{"held" if i in held else "on"}"></i>' if i >= 7 else "<i></i>" for i in range(30))
+def judged(fits, title, kind):
+    """One row of a smart block's log: something it let through or held back."""
+    mark = '<span class="mark ok">✓</span>' if fits else '<span class="mark no">✕</span>'
+    held = "" if fits else ' class="held"'
+    return f'<li>{mark}<span{held}>{title}</span><span class="kind">{kind}</span></li>'
 
 
-BARRICADE = f"""<div class="app" role="img" aria-label="The Barricade app: 23 days protected, the last 30 days as dots, and the list of blocked sites">
+BARRICADE = f"""<div class="app smart" role="img" aria-label="A smart block in the Barricade app: YouTube, only guitar lessons, until 9 pm. Lessons are let through; a fails video and Shorts are held back">
         <div class="app-stripe"></div>
-        <div class="app-bar"><div class="lights"><i></i><i></i><i></i></div><b>Barricade</b></div>
-        <div class="app-body" aria-hidden="true">
-          <div class="app-left"><div class="app-number">23</div><strong>days protected</strong><small>since October 18</small><div class="dots">{dots()}</div></div>
-          <div class="app-right"><strong>Blocked</strong><div class="app-add">+ Add a site</div>
-            <div class="app-row"><b>Adult content</b><span>Automatic</span></div>
-            <div class="app-row">reddit.com<span>3 this month</span></div>
-            <div class="app-row">twitch.tv</div>
-            <div class="app-row">nfl.com</div>
-          </div>
-        </div>
+        <div class="smart-head" aria-hidden="true"><small>Smart block · until 9:00 pm</small>
+          <div class="sentence">Block <u>YouTube</u> except <u>guitar lessons</u> until <u>9 pm</u></div></div>
+        <ul class="judged" aria-hidden="true">
+          {judged(True, "Fingerstyle for beginners, lesson 4", "Video")}
+          {judged(True, "“barre chords without pain”", "Search")}
+          {judged(False, "Top 50 guitar fails of the year", "Video")}
+          {judged(False, "Shorts", "Feed")}
+          {judged(True, "Travis picking, slowed down", "Video")}
+        </ul>
+        <div class="smart-foot" aria-hidden="true"><span>23 let through · 9 held back today</span><span>Ends in 1 h 40 min</span></div>
       </div>"""
 
 

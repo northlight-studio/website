@@ -20,7 +20,7 @@ The look is the Calm look with each app in its own light (direction B of round 3
 white pages, and a band in each app's own colours with a picture of it. The pages share a header with tabs,
 so they're generated: `tools/build_pages.py` has each page's words, `tools/layout.py` the shared parts (header,
 footer, bands). Edit them there, run `python3 tools/build_pages.py`, and commit `site/`. The picture of each app
-(Barricade's window, a phone for each iPhone app) and its band colours are in `tools/pictures.py`, always with
+(a smart block in Barricade, a phone for each iPhone app) and its band colours are in `tools/pictures.py`, always with
 sample data, except Mochi's, which are real screenshots from the app (`site/mochi/screens/`).
 
 ## Develop
