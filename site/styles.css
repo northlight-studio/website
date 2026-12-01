@@ -5,7 +5,7 @@
   --tabs: #F3F3F6; --tab-on: #FFFFFF; --stage: #F4F4F7;
   --orange: #D9530B; --on-orange: #FFFFFF; --orange-ink: #D9530B; --tint: #FFF0E6;
   --button: #1D1D1F; --on-button: #FFFFFF;
-  --dot-off: #E6E6EB; --held: #F0912B; --stripe: #FF6A13; --lamp: #FF8A3D;
+  --ok: #2E9D5B; --stripe: #FF6A13; --lamp: #FF8A3D;
   --app: #FFFFFF; --app-side: #F7F7F9; --app-line: #ECECEF;
   --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
   --display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
@@ -21,14 +21,14 @@
   --tabs: #232327; --tab-on: #3A3A40; --stage: #1F1F22;
   --orange: #E4600F; --orange-ink: #FF8A3D; --tint: #3A2414;
   --button: #F2F2F4; --on-button: #161618;
-  --dot-off: #3A3A40; --app: #1C1C1E; --app-side: #222225; --app-line: #303034;
+  --ok: #4CC27E; --app: #1C1C1E; --app-side: #222225; --app-line: #303034;
   --sun: block; --moon: none; color-scheme: dark; }
 }
 :root[data-theme="dark"] { --bg: #161618; --fg: #F2F2F4; --fg-2: #A3A3AC; --fg-3: #74747C; --line: #2B2B2F; --soft: #1F1F22;
   --tabs: #232327; --tab-on: #3A3A40; --stage: #1F1F22;
   --orange: #E4600F; --orange-ink: #FF8A3D; --tint: #3A2414;
   --button: #F2F2F4; --on-button: #161618;
-  --dot-off: #3A3A40; --app: #1C1C1E; --app-side: #222225; --app-line: #303034;
+  --ok: #4CC27E; --app: #1C1C1E; --app-side: #222225; --app-line: #303034;
   --sun: block; --moon: none; color-scheme: dark; }
 
 * { box-sizing: border-box; }
@@ -97,28 +97,20 @@ h1 { margin: 0; font: 700 clamp(36px, 6.4vw, 62px)/1.05 var(--display); letter-s
 .stage { margin-top: 44px; padding: 44px 24px 0; border-radius: 28px 28px 0 0; background: linear-gradient(var(--stage), var(--bg)); display: grid; justify-items: center; gap: 12px; }
 .app { width: min(100%, 640px); background: var(--app); border-radius: 12px; overflow: hidden; border: 1px solid var(--app-line); box-shadow: 0 24px 50px -24px rgba(20, 22, 30, .45); text-align: left; }
 .app-stripe { height: 5px; background: repeating-linear-gradient(-45deg, var(--stripe) 0 8px, var(--app) 8px 16px); }
-.app-bar { height: 34px; display: flex; align-items: center; padding: 0 12px; border-bottom: 1px solid var(--app-line); position: relative; }
-.lights { display: flex; gap: 6px; }
-.lights i { width: 9px; height: 9px; border-radius: 50%; background: #FF5F57; }
-.lights i:nth-child(2) { background: #FEBC2E; }
-.lights i:nth-child(3) { background: #28C840; }
-.app-bar b { position: absolute; left: 0; right: 0; text-align: center; font: 600 12px/1 var(--sans); }
-.app-body { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
-.app-left { padding: 18px 24px 24px; }
-.app-number { font: 200 88px/1 var(--display); letter-spacing: -.05em; margin-left: -4px; }
-.app-left strong { display: block; margin-top: 4px; font: 600 13px/1.3 var(--sans); }
-.app-left small { display: block; margin-bottom: 14px; font-size: 12px; color: var(--fg-2); }
-.dots { display: grid; grid-template-columns: repeat(15, 7px); gap: 5px; }
-.dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--dot-off); }
-.dots i.on { background: var(--fg); }
-.dots i.held { background: var(--held); }
-.app-right { background: var(--app-side); border-left: 1px solid var(--app-line); padding: 18px 18px 8px; font-size: 12.5px; }
-.app-right strong { display: block; margin-bottom: 10px; font: 600 12.5px/1 var(--sans); }
-.app-add { border: 1px solid var(--app-line); background: var(--app); border-radius: 8px; padding: 8px 10px; color: var(--fg-3); margin-bottom: 4px; }
-.app-row { display: flex; justify-content: space-between; gap: 8px; padding: 9px 2px; border-bottom: 1px solid var(--app-line); white-space: nowrap; }
-.app-row:last-child { border-bottom: 0; }
-.app-row span { color: var(--fg-3); font-size: 11px; }
-.app-row b { font-weight: 600; }
+/* Barricade's picture: a smart block, the sentence it was given and what it let through and held back. */
+.smart-head { padding: 18px 22px 14px; border-bottom: 1px solid var(--app-line); }
+.smart-head small { display: block; margin-bottom: 6px; font: 600 11.5px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--fg-3); }
+.sentence { font: 600 20px/1.4 var(--display); letter-spacing: -.01em; }
+.sentence u { text-decoration: none; background: var(--tint); color: var(--orange-ink); padding: 1px 7px; border-radius: 7px; }
+.judged { list-style: none; margin: 0; padding: 4px 0; }
+.judged li { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 10px 22px; font-size: 14.5px; }
+.judged li + li { border-top: 1px solid var(--app-line); }
+.judged .held { color: var(--fg-3); text-decoration: line-through; }
+.judged .kind { font-size: 12px; color: var(--fg-3); }
+.mark { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font: 700 11px/1 var(--sans); color: #FFFFFF; }
+.mark.ok { background: var(--ok); }
+.mark.no { background: var(--orange); }
+.smart-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding: 12px 22px; background: var(--app-side); border-top: 1px solid var(--app-line); font-size: 13px; color: var(--fg-2); }
 .stage figcaption, .caption { font-size: 12px; color: var(--fg-3); }
 figure { margin: 0; }
 /* A phone app, in the app's own colours: tools/pictures.py sets --scr (the screen), --ink, --dim,
@@ -143,8 +135,8 @@ figure { margin: 0; }
 .doors svg { display: block; width: 100%; height: auto; margin-bottom: 5px; }
 @media (max-width: 560px) {
   .stage { padding: 28px 12px 0; margin-inline: -8px; }
-  .app-body { grid-template-columns: minmax(0, 1fr); }
-  .app-right { display: none; }
+  .smart-head, .judged li, .smart-foot { padding-inline: 14px; }
+  .sentence { font-size: 18px; }
 }
 
 /* Three benefits */
@@ -155,7 +147,7 @@ figure { margin: 0; }
 .card p { margin: 0; color: var(--fg-2); font-size: 15px; }
 
 /* How it works */
-.how { display: grid; gap: 30px; text-align: center; padding-block: 12px 76px; }
+.how { display: grid; gap: 30px; text-align: center; padding-block: 12px 64px; }
 .how h2, .about h2 { margin: 0; font: 700 30px/1.1 var(--display); letter-spacing: -.02em; }
 .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 0; padding: 0; list-style: none; }
 .steps li { display: grid; gap: 6px; justify-items: center; }
@@ -166,6 +158,13 @@ figure { margin: 0; }
   .three, .steps { grid-template-columns: minmax(0, 1fr); }
   .hero { padding-top: 48px; }
 }
+
+/* Barricade: the plain blocks it also does, as a row of chips */
+.also { display: grid; justify-items: center; gap: 14px; text-align: center; padding-block: 0 84px; }
+.also h2 { margin: 0; font: 700 30px/1.1 var(--display); letter-spacing: -.02em; }
+.also p { margin: 0; max-width: 46ch; color: var(--fg-2); }
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 4px 0 0; padding: 0; list-style: none; max-width: 640px; }
+.chips li { background: var(--soft); border: 1px solid var(--line); padding: 7px 14px; border-radius: 999px; font-size: 14.5px; }
 
 /* Scrolling down: what starts below the screen eases up into place as it arrives (reveal.js adds
    and removes .below). Siblings follow one another by a beat. */
