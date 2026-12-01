@@ -47,7 +47,7 @@ def app_icon(slug, small=False, alt=""):
 
 
 def _kind(slug):
-    """Barricade's picture is a Mac window; every other app's is a phone."""
+    """Barricade's picture is a window of the Mac app (a smart block); every other app's is a phone."""
     return "shows-mac" if slug == "barricade" else "shows-phone"
 
 

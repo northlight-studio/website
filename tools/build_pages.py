@@ -64,8 +64,8 @@ PAGES = [
       "Mochi keeps your sleep, workouts, meals and habits in one place, and coaches you from all of it. For iPhone and Apple Watch.",
       f'<a class="button" href="{APP_STORE}">Get Mochi</a>', pictures.MOCHI)}
 
-{band("barricade", "Out now for Mac", "Block the sites that pull you back.",
-      "In every browser on your Mac, and it stays on through the nights you wish it wouldn't.",
+{band("barricade", "Out now for Mac", "Say what you're there for.",
+      "Barricade keeps you to it as you browse on your Mac, and it can't be ended early.",
       DOWNLOAD, pictures.BARRICADE, flip=True)}
 
 {band("runway", "In the works", "Grow what you're worth.",
@@ -79,25 +79,31 @@ PAGES = [
     <div class="also-apps">{also("cosmopolis", "Cosmopolis")}{also("lets-go", "Let's Go")}{also("parcel", "Parcel")}</div>
   </section>"""),
 
-    page("barricade/index.html", "Barricade · block the sites that pull you back",
-         "Barricade blocks the sites you choose in every browser on your Mac, and stays on through the nights you wish it wouldn't.",
-         "Barricade", f"""{band_hero("barricade", "Block the sites that pull you back.",
-                    "Barricade blocks them in every browser on your Mac, and stays on through the nights you wish it wouldn't.",
+    page("barricade/index.html", "Barricade · say what you're there for",
+         "Say what you're there for, and Barricade keeps you to it: every search, video and page on your Mac is checked against what you said, and the rest waits.",
+         "Barricade", f"""{band_hero("barricade", "Say what you're there for. Barricade keeps you to it.",
+                    "“YouTube, only guitar lessons, until 9 pm.” As you browse, every search, video and page is checked against what you said. The rest waits.",
                     DOWNLOAD, pictures.BARRICADE, fine="macOS 15 or later")}
 
   <section class="wrap three" aria-label="Why Barricade">
-    <div class="card" data-reveal><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="6" width="24" height="17" rx="3"/><path d="M3 11h24"/></svg><h2>Works everywhere</h2><p>Every browser, private windows included. There's no other door.</p></div>
-    <div class="card" data-reveal><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="13" width="18" height="12" rx="3"/><path d="M10 13V9a5 5 0 0 1 10 0v4"/></svg><h2>Stays on</h2><p>You can't switch it off on a whim. Changing your mind takes seven days.</p></div>
-    <div class="card" data-reveal><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4 5 8v7c0 6 4.500 9.500 10 11 5.500-1.500 10-5 10-11V8z"/><path d="m11 15 3 3 5-6"/></svg><h2>Private</h2><p>No account. Blocking happens on your Mac, and the smart part keeps nothing it reads.</p></div>
+    <div class="card" data-reveal><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3.500c.900 5.600 3.400 8.400 10 9.600-6.600 1.200-9.100 4-10 9.600-.900-5.600-3.400-8.400-10-9.600 6.600-1.200 9.100-4 10-9.600Z"/><path d="M24 21.500v5M21.500 24h5"/></svg><h2>Knows what you meant</h2><p>Not just a list of sites. It looks at each video and page and asks whether it fits what you said.</p></div>
+    <div class="card" data-reveal><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="13" width="18" height="12" rx="3"/><path d="M10 13V9a5 5 0 0 1 10 0v4"/></svg><h2>Can't end early</h2><p>Once a smart block starts, it runs to the end. Taking Barricade off takes seven days.</p></div>
+    <div class="card" data-reveal><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="15" cy="11" r="5"/><path d="M6 25c1.500-4.500 5-7 9-7s7.500 2.500 9 7"/></svg><h2>One account, kept private</h2><p>Sign in with Apple, nothing more. Blocking happens on your Mac, and nothing a smart block reads is kept.</p></div>
   </section>
 
   <section class="wrap how" aria-labelledby="how">
     <h2 id="how" data-reveal>How it works</h2>
     <ol class="steps">
-      <li data-reveal><i>1</i><b>Say what to block</b><span>“Chess sites”, or “YouTube, but only guitar lessons”. You check the list first.</span></li>
-      <li data-reveal><i>2</i><b>It's blocked</b><span>Right away, everywhere on your Mac. Adult sites are blocked automatically.</span></li>
-      <li data-reveal><i>3</i><b>Watch the days add up</b><span>Every protected day fills a dot.</span></li>
+      <li data-reveal><i>1</i><b>Say what you're there for</b><span>“Reddit, only r/learnpython, for an hour.” Barricade reads it back to you before it starts.</span></li>
+      <li data-reveal><i>2</i><b>Browse as usual</b><span>What fits opens. What doesn't gets a calm page that says why, and when it's over.</span></li>
+      <li data-reveal><i>3</i><b>See how it went</b><span>What it let through and what it held back. Too loose? Sharpen the wording.</span></li>
     </ol>
+  </section>
+
+  <section class="wrap plain-blocks" aria-labelledby="plain">
+    <h2 id="plain" data-reveal>Plain blocks too</h2>
+    <p data-reveal>Block a site, an app or a whole category: always, for a while, on a schedule, or a few opens a day.</p>
+    <ul class="chips" data-reveal><li>Social media</li><li>Video</li><li>News</li><li>Games</li><li>Gambling</li><li>Shopping</li><li>Adult content</li></ul>
   </section>
 
 {help_links("barricade")}
@@ -203,7 +209,7 @@ PAGES = [
   <section class="wrap list" aria-labelledby="apps">
     <h2 id="apps" data-reveal>The apps</h2>
     {line("mochi", "Mochi", "A health coach that knows you. For iPhone, on the App Store.")}
-    {line("barricade", "Barricade", "Block the sites that pull you back. For Mac.")}
+    {line("barricade", "Barricade", "Say what you're there for, and it keeps you to it. For Mac.")}
     {line("runway", "Runway", "Grow what you're worth. For iPhone, in the works.")}
   </section>
 
