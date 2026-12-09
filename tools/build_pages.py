@@ -9,16 +9,25 @@ import sys
 
 import pictures
 from barricade_docs import BARRICADE_PRIVACY, BARRICADE_SUPPORT
-from layout import APP_STORE, SITE, app_icon, band, band_hero, closeups, end_band, help_links, more_from, page, split_hero
+from layout import BARRICADE_APP_STORE, MOCHI_APP_STORE, SITE, app_icon, band, band_hero, closeups, end_band, help_links, more_from, page, split_hero
 
 # Mochi is on the App Store: a button to it, and on a bigger screen a code to scan with an iPhone.
 GET_MOCHI = f"""<div class="get-app">
-      <a class="button" href="{APP_STORE}">Get Mochi on the App Store</a>
-      <a class="qr" href="{APP_STORE}"><img src="/mochi/app-store-qr.svg" alt="A code to scan with your iPhone's camera to open Mochi on the App Store" width="96" height="96"><span>App Store</span></a>
+      <a class="button" href="{MOCHI_APP_STORE}">Get Mochi on the App Store</a>
+      <a class="qr" href="{MOCHI_APP_STORE}"><img src="/mochi/app-store-qr.svg" alt="A code to scan with your iPhone's camera to open Mochi on the App Store" width="96" height="96"><span>App Store</span></a>
     </div>
     <span class="fine">For iPhone, with an Apple Watch app</span>"""
 
 DOWNLOAD = '<a class="button" href="/barricade/download"><svg width="14" height="16" aria-hidden="true"><use href="#down"/></svg>Download for Mac</a>'
+GET_IPHONE = f'<a class="button" href="{BARRICADE_APP_STORE}"><svg width="12" height="16" aria-hidden="true"><use href="#phone"/></svg>Get it for iPhone</a>'
+
+# Barricade is out for Mac, and for iPhone on the App Store: a button for each, and on a bigger screen a
+# code to scan with an iPhone.
+GET_BARRICADE = f"""<div class="get-app">
+      {DOWNLOAD}
+      {GET_IPHONE}
+      <a class="qr" href="{BARRICADE_APP_STORE}"><img src="/barricade/app-store-qr.svg" alt="A code to scan with your iPhone's camera to open Barricade on the App Store" width="96" height="96"><span>App Store</span></a>
+    </div>"""
 
 
 def project(slug, name, title, description, headline, lede, status, picture, cards, fine="", get="", tab=None, cta=None):
@@ -62,11 +71,11 @@ PAGES = [
 
 {band("mochi", "On the App Store", "A health coach that knows you.",
       "Mochi keeps your sleep, workouts, meals and habits in one place, and coaches you from all of it. For iPhone and Apple Watch.",
-      f'<a class="button" href="{APP_STORE}">Get Mochi</a>', pictures.MOCHI)}
+      f'<a class="button" href="{MOCHI_APP_STORE}">Get Mochi</a>', pictures.MOCHI)}
 
-{band("barricade", "Out now for Mac", "Say what you're there for.",
+{band("barricade", "Out now for Mac and iPhone", "Say what you're there for.",
       "Barricade keeps you to it as you browse on your Mac, and it can't be ended early.",
-      DOWNLOAD, pictures.BARRICADE, flip=True)}
+      DOWNLOAD + GET_IPHONE, pictures.BARRICADE, flip=True)}
 
 {band("runway", "In the works", "Grow what you're worth.",
       "What you earn, spend and invest in one place, and your next good move with money. For iPhone.",
@@ -83,7 +92,7 @@ PAGES = [
          "Say what you're there for, and Barricade keeps you to it: every search, video and page on your Mac is checked against what you said, and the rest waits.",
          "Barricade", f"""{band_hero("barricade", "Say what you're there for. Barricade keeps you to it.",
                     "“YouTube, only guitar lessons, until 9 pm.” As you browse, every search, video and page is checked against what you said. The rest waits.",
-                    DOWNLOAD, pictures.BARRICADE, fine="macOS 15 or later")}
+                    GET_BARRICADE, pictures.BARRICADE, fine="Mac with macOS 15 or later, iPhone with iOS 17 or later")}
 
   <section class="wrap three" aria-label="Why Barricade">
     <div class="card" data-reveal><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3.500c.900 5.600 3.400 8.400 10 9.600-6.600 1.200-9.100 4-10 9.600-.900-5.600-3.400-8.400-10-9.600 6.600-1.200 9.100-4 10-9.600Z"/><path d="M24 21.500v5M21.500 24h5"/></svg><h2>Knows what you meant</h2><p>Not just a list of sites. It looks at each video and page and asks whether it fits what you said.</p></div>
@@ -104,6 +113,12 @@ PAGES = [
     <h2 id="plain" data-reveal>Plain blocks too</h2>
     <p data-reveal>Block a site, an app or a whole category: always, for a while, on a schedule, or a few opens a day.</p>
     <ul class="chips" data-reveal><li>Social media</li><li>Video</li><li>News</li><li>Games</li><li>Gambling</li><li>Shopping</li><li>Adult content</li></ul>
+  </section>
+
+  <section class="wrap plain-blocks" aria-labelledby="iphone">
+    <h2 id="iphone" data-reveal>On your iPhone too</h2>
+    <p data-reveal>Block apps, whole categories and sites: always, for a while, or on a schedule. A block can always be made stricter, and taking one off means waiting days, not seconds.</p>
+    <a class="button quiet" href="{BARRICADE_APP_STORE}" data-reveal><svg width="12" height="16" aria-hidden="true"><use href="#phone"/></svg>Get Barricade on the App Store</a>
   </section>
 
 {help_links("barricade")}
@@ -140,7 +155,7 @@ PAGES = [
 
 {end_band("mochi", "Start with today.", GET_MOCHI)}
 
-{more_from("mochi")}""", cta=("Get Mochi", APP_STORE)),
+{more_from("mochi")}""", cta=("Get Mochi", MOCHI_APP_STORE)),
 
     project("runway", "Runway", "Runway · grow what you're worth",
             "Runway shows what you earn, spend and invest in one place, and works out your next good move with you. In the works for iPhone.",
@@ -209,7 +224,7 @@ PAGES = [
   <section class="wrap list" aria-labelledby="apps">
     <h2 id="apps" data-reveal>The apps</h2>
     {line("mochi", "Mochi", "A health coach that knows you. For iPhone, on the App Store.")}
-    {line("barricade", "Barricade", "Say what you're there for, and it keeps you to it. For Mac.")}
+    {line("barricade", "Barricade", "Say what you're there for, and it keeps you to it. For Mac and iPhone.")}
     {line("runway", "Runway", "Grow what you're worth. For iPhone, in the works.")}
   </section>
 
