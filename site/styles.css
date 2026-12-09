@@ -87,7 +87,8 @@ h1 { margin: 0; font: 700 clamp(36px, 6.4vw, 62px)/1.05 var(--display); letter-s
 /* An app that's out: the button to its App Store page, and beside it a code to scan with an iPhone.
    The code sits on white in both themes so every camera reads it, and a phone, already holding the
    App Store, gets only the button. */
-.get-app { display: flex; align-items: center; gap: 18px; margin-top: 6px; }
+.get-app { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 6px; }
+.hero .get-app { justify-content: center; }
 .get-app .button { margin-top: 0; }
 .qr { display: grid; justify-items: center; gap: 5px; padding: 9px 9px 7px; border-radius: 14px; background: #FFFFFF; border: 1px solid var(--line); box-shadow: 0 8px 20px -14px rgba(20, 22, 30, .45); }
 .qr img { display: block; width: 96px; height: 96px; }
