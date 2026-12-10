@@ -9,7 +9,7 @@ import sys
 
 import pictures
 from barricade_docs import BARRICADE_PRIVACY, BARRICADE_SUPPORT
-from layout import BARRICADE_APP_STORE, MOCHI_APP_STORE, SITE, app_icon, band, band_hero, closeups, end_band, help_links, more_from, page, split_hero
+from layout import BARRICADE_APP_STORE, MOCHI_APP_STORE, MOCHI_HELP, SITE, app_icon, band, band_hero, closeups, end_band, help_links, more_from, page, split_hero
 
 # Mochi is on the App Store: a button to it, and on a bigger screen a code to scan with an iPhone.
 GET_MOCHI = f"""<div class="get-app">
@@ -154,6 +154,8 @@ PAGES = [
 ], "Close-ups from Mochi on iPhone")}
 
 {end_band("mochi", "Start with today.", GET_MOCHI)}
+
+{help_links("mochi", outside=MOCHI_HELP)}
 
 {more_from("mochi")}""", cta=("Get Mochi", MOCHI_APP_STORE)),
 

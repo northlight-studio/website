@@ -27,6 +27,9 @@ THEME = """<button class="theme" type="button" aria-label="Switch between light 
 
 # Each app that's out, on the App Store.
 MOCHI_APP_STORE = "https://apps.apple.com/app/id6827337496"
+# Mochi's support page, privacy policy and terms are served by Mochi's own server on its subdomain: the
+# same pages the App Store listing, the app and Google's sign-in screen link to, so there is one copy.
+MOCHI_HELP = "https://mochi.northlightai.info"
 BARRICADE_APP_STORE = "https://apps.apple.com/app/id6834936682"
 
 
@@ -144,11 +147,13 @@ def doc(slug, title, lede, body, updated=None):
   </article>"""
 
 
-def help_links(slug, here=None):
+def help_links(slug, here=None, outside=None):
     """An app's support and privacy pages, as one quiet row: under its own page, and at the end of each
-    of the two (leaving out the one you're on)."""
-    links = [("support", "Support"), ("privacy", "Privacy policy")]
-    html = "".join(f'<a href="/{slug}/{path}">{name}</a>' for path, name in links if path != here)
+    of the two (leaving out the one you're on). `outside` is the address of an app's own server when it
+    keeps these pages itself (Mochi's, `MOCHI_HELP`), which also keeps its terms."""
+    links = [("support", "Support"), ("privacy", "Privacy policy")] + ([("terms", "Terms of use")] if outside else [])
+    root = outside or f"/{slug}"
+    html = "".join(f'<a href="{root}/{path}">{name}</a>' for path, name in links if path != here)
     back = f'<a href="/{slug}">See {NAMES[slug]} →</a>' if here else ""
     return f"""  <nav class="wrap help" aria-label="Help with {NAMES[slug]}">
     <span>Help with {NAMES[slug]}</span>{html}{back}
