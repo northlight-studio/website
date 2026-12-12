@@ -104,8 +104,11 @@ class Page(HTMLParser):
             self.words.append(data)
 
 
-# Paths vercel.json redirects somewhere else (the Barricade download goes to the newest release's file).
-REDIRECTS = {r.get("source") for r in json.loads((ROOT / "vercel.json").read_text()).get("redirects", [])}
+# Paths vercel.json redirects somewhere else, or rewrites to a function (the Barricade download is
+# api/barricade-download.js, which sends the browser to the newest release's file).
+_VERCEL = json.loads((ROOT / "vercel.json").read_text())
+REDIRECTS = {r.get("source") for r in _VERCEL.get("redirects", [])}
+REDIRECTS |= {r.get("source") for r in _VERCEL.get("rewrites", [])}
 
 
 def served(path):
@@ -191,6 +194,10 @@ try:
         failures.append("vercel.json: outputDirectory should be \"site\"")
     if not config.get("cleanUrls"):
         failures.append("vercel.json: cleanUrls should be on (links are written without .html)")
+    for rewrite in config.get("rewrites", []):
+        destination = rewrite.get("destination", "")
+        if destination.startswith("/api/") and not (ROOT / f"{destination.strip('/')}.js").is_file():
+            failures.append(f"vercel.json: {rewrite.get('source')} is rewritten to {destination}, which has no file")
 except (OSError, ValueError) as error:
     failures.append(f"vercel.json: {error}")
 

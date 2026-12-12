@@ -32,11 +32,12 @@
       "source": "/pulse",
       "destination": "/mochi",
       "permanent": true
-    },
+    }
+  ],
+  "rewrites": [
     {
       "source": "/barricade/download",
-      "destination": "https://github.com/northlight-studio/barricade-releases/releases/latest/download/Barricade.dmg",
-      "permanent": false
+      "destination": "/api/barricade-download"
     }
   ]
 }
