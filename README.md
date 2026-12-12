@@ -6,7 +6,7 @@ The Northlight Studio website: the studio home page and a page for each project.
 |---|---|
 | Home, `/` | `site/index.html` |
 | Barricade, `/barricade` | `site/barricade/index.html` (for Mac, and for iPhone on the App Store as Barricade: Block Apps & Sites) |
-| Barricade download, `/barricade/download` | a redirect in `vercel.json` to the newest release's `Barricade.dmg` |
+| Barricade download, `/barricade/download` | `api/barricade-download.js`: sends the browser straight to the newest release's `Barricade.dmg` on GitHub's file host, never through a github.com page |
 | Barricade privacy policy, `/barricade/privacy` | `site/barricade/privacy/index.html` (App Store Connect links here) |
 | Barricade support, `/barricade/support` | `site/barricade/support/index.html` (App Store Connect links here) |
 | Mochi, `/mochi` | `site/mochi/index.html` (on the App Store as Mochi: Health Coach; `/pulse` redirects here) |
