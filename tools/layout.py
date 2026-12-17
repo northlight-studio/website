@@ -31,6 +31,7 @@ MOCHI_APP_STORE = "https://apps.apple.com/app/id6827337496"
 # same pages the App Store listing, the app and Google's sign-in screen link to, so there is one copy.
 MOCHI_HELP = "https://mochi.northlightai.info"
 BARRICADE_APP_STORE = "https://apps.apple.com/app/id6834936682"
+RUNWAY_APP_STORE = "https://apps.apple.com/app/id6826508624"
 
 
 def caption(slug):

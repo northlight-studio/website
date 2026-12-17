@@ -10,7 +10,7 @@ The Northlight Studio website: the studio home page and a page for each project.
 | Barricade privacy policy, `/barricade/privacy` | `site/barricade/privacy/index.html` (App Store Connect links here) |
 | Barricade support, `/barricade/support` | `site/barricade/support/index.html` (App Store Connect links here) |
 | Mochi, `/mochi` | `site/mochi/index.html` (on the App Store as Mochi: Health Coach; `/pulse` redirects here) |
-| Runway, `/runway` | `site/runway/index.html` (in the works) |
+| Runway, `/runway` | `site/runway/index.html` (on the App Store as Runway: Financial Health) |
 | Cosmopolis, `/cosmopolis` | `site/cosmopolis/index.html` (in the works; `/lyceum` redirects here, no tab: linked from About) |
 | Let's Go, `/lets-go` | `site/lets-go/index.html` (in the works, no tab: linked from About) |
 | Parcel, `/parcel` | `site/parcel/index.html` (in the works, no tab: linked from About) |
