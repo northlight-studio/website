@@ -9,7 +9,7 @@ import sys
 
 import pictures
 from barricade_docs import BARRICADE_PRIVACY, BARRICADE_SUPPORT
-from layout import BARRICADE_APP_STORE, MOCHI_APP_STORE, MOCHI_HELP, SITE, app_icon, band, band_hero, closeups, end_band, help_links, more_from, page, split_hero
+from layout import BARRICADE_APP_STORE, MOCHI_APP_STORE, MOCHI_HELP, RUNWAY_APP_STORE, SITE, app_icon, band, band_hero, closeups, end_band, help_links, more_from, page, split_hero
 
 # Mochi is on the App Store: a button to it, and on a bigger screen a code to scan with an iPhone.
 GET_MOCHI = f"""<div class="get-app">
@@ -27,6 +27,12 @@ GET_BARRICADE = f"""<div class="get-app">
       {DOWNLOAD}
       {GET_IPHONE}
       <a class="qr" href="{BARRICADE_APP_STORE}"><img src="/barricade/app-store-qr.svg" alt="A code to scan with your iPhone's camera to open Barricade on the App Store" width="96" height="96"><span>App Store</span></a>
+    </div>"""
+
+# Runway is out for iPhone: a button to the App Store, and on a bigger screen a code to scan.
+GET_RUNWAY = f"""<div class="get-app">
+      <a class="button" href="{RUNWAY_APP_STORE}">Get Runway on the App Store</a>
+      <a class="qr" href="{RUNWAY_APP_STORE}"><img src="/runway/app-store-qr.svg" alt="A code to scan with your iPhone's camera to open Runway on the App Store" width="96" height="96"><span>App Store</span></a>
     </div>"""
 
 
@@ -77,9 +83,9 @@ PAGES = [
       "Barricade keeps you to it as you browse on your Mac, and it can't be ended early.",
       DOWNLOAD + GET_IPHONE, pictures.BARRICADE, flip=True)}
 
-{band("runway", "In the works", "Grow what you're worth.",
+{band("runway", "On the App Store", "Grow what you're worth.",
       "What you earn, spend and invest in one place, and your next good move with money. For iPhone.",
-      "", pictures.RUNWAY)}
+      f'<a class="button" href="{RUNWAY_APP_STORE}">Get Runway</a>', pictures.RUNWAY)}
 
   <p class="wrap caption">Pictures of Barricade and Runway show sample data</p>
 
@@ -160,14 +166,15 @@ PAGES = [
 {more_from("mochi")}""", cta=("Get Mochi", MOCHI_APP_STORE)),
 
     project("runway", "Runway", "Runway · grow what you're worth",
-            "Runway shows what you earn, spend and invest in one place, and works out your next good move with you. In the works for iPhone.",
+            "Runway shows what you earn, spend and invest in one place, and works out your next good move with you. On the App Store for iPhone.",
             "Grow what you're worth.",
             "Runway shows what you earn, spend and invest in one place, and works out your next good move with you. For iPhone.",
-            "In the works", pictures.RUNWAY, [
+            "On the App Store", pictures.RUNWAY, [
                 ("See the whole picture", "Your net worth, and what moved it this month: what you earned, what you spent, and what your investments did."),
                 ("Find the next move", "Cut a bill you forgot about, ask for the raise, put idle cash to work. Each move shows what it's worth in a year."),
                 ("Head for the job you want", "Lay out the path to the job you want, and see what each step along it does to your net worth."),
-            ], fine="Runway only reads your accounts. It can't move your money."),
+            ], fine="iPhone with iOS 17 or later. Runway only reads your accounts. It can't move your money.",
+            get=GET_RUNWAY, cta=("Get Runway", RUNWAY_APP_STORE)),
 
     project("cosmopolis", "Cosmopolis", "Cosmopolis · a city of learning",
             "Cosmopolis is a city of learning: the great books first, then math, physics, chemistry and more, with short courses and a guide to ask. In the works for iPhone.",
@@ -227,7 +234,7 @@ PAGES = [
     <h2 id="apps" data-reveal>The apps</h2>
     {line("mochi", "Mochi", "A health coach that knows you. For iPhone, on the App Store.")}
     {line("barricade", "Barricade", "Say what you're there for, and it keeps you to it. For Mac and iPhone.")}
-    {line("runway", "Runway", "Grow what you're worth. For iPhone, in the works.")}
+    {line("runway", "Runway", "Grow what you're worth. For iPhone, on the App Store.")}
   </section>
 
   <section class="wrap works later" aria-labelledby="more">
